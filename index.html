@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shree Ram Parking Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+    <div id="loginOverlay">
+        <div class="card" style="width: 100%; max-width: 320px; text-align: center;">
+            <h2 style="margin-bottom: 20px;">Manager Login</h2>
+            <input type="password" id="pinInput" placeholder="PIN" style="text-align: center; font-size: 24px;">
+            <button class="btn btn-primary" style="margin-top: 15px;" onclick="checkPin()">Unlock</button>
+        </div>
+    </div>
+
+    <div id="appContent" style="display: none;">
+        <nav class="navbar">
+            <strong><i class="fas fa-parking"></i> SHREE RAM</strong>
+            <button onclick="location.reload()" style="background:none; border:none; color:white; font-size: 20px;"><i
+                    class="fas fa-sign-out-alt"></i></button>
+        </nav>
+
+        <div class="container">
+            <div class="main-grid">
+                <div class="form-section">
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">New Entry</h3>
+                        <form id="entryForm">
+                            <div class="form-group">
+                                <label>Vehicle Number</label>
+                                <input type="text" id="vNumber" placeholder="MH 12 AB 1234" required
+                                    style="text-transform: uppercase;">
+                            </div>
+                            <div class="form-group">
+                                <label>Vehicle Type</label>
+                                <select id="vType">
+                                    <option value="Bike">🏍️ Bike (₹20)</option>
+                                    <option value="Car">🚗 Car (₹50)</option>
+                                    <option value="Auto">🛺 Auto (₹40)</option>
+                                    <option value="Truck">🚛 Truck (₹80)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" id="vMobile" required>
+                            </div>
+
+                            <img id="photoPreview">
+                            <button type="button" class="btn btn-dark" id="camBtn" onclick="startCamera()"><i
+                                    class="fas fa-camera"></i> Take Photo</button>
+
+                            <div id="cameraContainer">
+                                <video id="video" autoplay playsinline></video>
+                                <button type="button" class="btn btn-primary" onclick="takeSnapshot()"
+                                    style="border-radius:0;">Capture</button>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary"
+                                style="margin-top: 15px; background: var(--success);">Save Entry</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="list-section">
+                    <input type="text" id="search" placeholder="Search vehicle number..." onkeyup="renderData()">
+                    <div id="parkingList">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+<!-- Create a comprehensive website for "Shree Ram Parking" that includes
+the following features and specifications: 1.**Home Page:** - Title: "Shree Ram Parking" - A brief introduction to the
+parking service.2.**Vehicle Storage Section:** - A form that allows users to input the following information: - Vehicle
+Type (dropdown list) - Upload Vehicle Photo (file upload) - Vehicle Number (text input) - Storage Date and Time (date
+and time picker) - A confirmation button to submit the information.3.**Owner Notification:** - Implement functionality
+to send direct messages to the owner's WhatsApp upon successful storage of vehicle information.4.**User
+Authentication:** - Create a login section where users must set a password to access the website.- Include a "Forgot
+Password" feature for password recovery.5.**Staff Management Section:** - Create a section for different staff roles.-
+Allow the manager to delete car information from the system.6.**Responsive Design:** - Ensure all web pages are
+responsive and accessible on various devices (desktops, tablets, smartphones).7.**Icons and Visuals:** - Include
+relevant icons for vehicle types, user actions, and notifications.- Use a clean and professional layout to enhance user
+experience.8.**Additional Features:** - Implement a dashboard for the manager to view all stored vehicles and their
+details.- Add a search functionality for easy access to specific vehicle information.Design the website with a focus on
+user experience, ensuring it is intuitive and easy to navigate.Ensure that the backend is secure and can handle data
+efficiently. -->
